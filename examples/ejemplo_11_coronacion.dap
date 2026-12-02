@@ -1,0 +1,17 @@
+// Ejemplo 11: la coronacion
+// Muestra: un peon que llega a la ultima fila se cambia por otra pieza.
+// Aqui el peon de h llega a h8 y corona a caballo (si no se escribe
+// "como", corona a reina). Despues el caballo nuevo juega como cualquier otro.
+
+mover peon_b8 hacia h4;              // 1. h4
+mover peon_n1 hacia a6;              //    a6
+mover peon_b8 hacia h5;              // 2. h5
+mover peon_n1 hacia a5;              //    a5
+mover peon_b8 hacia h6;              // 3. h6
+mover peon_n1 hacia a4;              //    a4
+mover peon_b8 hacia g7;              // 4. hxg7
+mover peon_n1 hacia a3;              //    a3
+mover peon_b8 hacia h8 como caballo; // 5. gxh8=C (come la torre y corona a caballo)
+mover peon_n1 hacia b2;              //    axb2
+mover peon_b8 hacia g6;              // 6. Cg6 (el peon coronado ahora se mueve como caballo)
+imprimir "fin del ejemplo 11: coronacion";

@@ -74,7 +74,7 @@ ajedrez: $(TARGET)
 errores-ajedrez: $(TARGET)
 	./$(TARGET) $(EX_DIR)/errores_ajedrez.dap
 
-# make ejemplos -> corre los 10 ejemplos de ajedrez
+# make ejemplos -> corre los 11 ejemplos de ajedrez
 ejemplos: $(TARGET)
 	@for f in $(EX_DIR)/ejemplo_*.dap; do echo "=== $$f"; ./$(TARGET) $$f || exit 1; done
 

@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="icono/dapson_256.png" width="200" alt="Dapson Chess Compiler">
+</p>
+
 # Dapson
 
 Compilador e intérprete de **Dapson**, un lenguaje en español hecho con Flex, Bison y C.
@@ -34,7 +38,7 @@ Esto crea el ejecutable `dapson` en la raíz del proyecto. Para borrar lo compil
 | `make debug` | Corre el ejemplo 1 mostrando el AST y la tabla de símbolos |
 | `make ajedrez` | Una partida de ajedrez de ejemplo |
 | `make errores-ajedrez` | Una jugada ilegal a propósito |
-| `make ejemplos` | Corre los 10 ejemplos de ajedrez |
+| `make ejemplos` | Corre los 11 ejemplos de ajedrez |
 | `make blender` | Genera el script de Blender de cada ejemplo en `salida/` |
 | `make jugar` | Modo de dos jugadores, guarda `salida/partida.py` |
 
@@ -85,8 +89,8 @@ La partida termina sola con jaque mate o con tablas (ahogado, material insuficie
 
 ## Ejemplos de ajedrez
 
-Los 10 ejemplos están en `examples/ejemplo_01_...` hasta `examples/ejemplo_10_...`:
-mate del pastor, apertura italiana, gambito de dama, defensa siciliana, mate del loco, caballos, captura de peones, torres, apertura española y defensa francesa.
+Los 11 ejemplos están en `examples/ejemplo_01_...` hasta `examples/ejemplo_11_...`:
+mate del pastor, apertura italiana, gambito de dama, defensa siciliana, mate del loco, caballos, captura de peones, torres, apertura española, defensa francesa y coronación de un peón.
 
 ## Blender
 
@@ -135,6 +139,7 @@ src/lexer/      análisis léxico (Flex)
 src/parser/     análisis sintáctico (Bison)
 src/semantic/   análisis semántico
 src/runtime/    ejecución
-examples/       los 10 ejemplos de ajedrez y una jugada ilegal a propósito
+examples/       los 11 ejemplos de ajedrez y una jugada ilegal a propósito
 blender/        receptor.py, el script de Blender para el modo en vivo
+icono/          el logo y el instalador del icono de los archivos .dap
 ```
