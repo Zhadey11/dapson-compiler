@@ -1,6 +1,7 @@
 %{
 #include "ast.h"
 #include "string_utils.h"
+#include "chess.h"
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
@@ -51,6 +52,7 @@ static ASTNode *append_node(ASTNode *list, ASTNode *node) {
 %token TOKEN_SINO "sino"
 %token TOKEN_MOVER "mover"
 %token TOKEN_HACIA "hacia"
+%token TOKEN_COMO "como"
 %token TOKEN_EQ "== (es)"
 %token TOKEN_NE "!= (no es)"
 %token TOKEN_GT "> (mayor)"
@@ -237,7 +239,16 @@ statement:
     }
     /* mover una pieza de ajedrez       mover peon_b5 hacia e4; */
     | TOKEN_MOVER TOKEN_PIECE TOKEN_HACIA TOKEN_SQUARE ';' {
-        $$ = create_move_node((int)$2, (int)$4, @1.first_line);
+        $$ = create_move_node((int)$2, (int)$4, -1, @1.first_line);
+    }
+    /* con coronacion                     mover peon_b5 hacia e8 como reina; */
+    | TOKEN_MOVER TOKEN_PIECE TOKEN_HACIA TOKEN_SQUARE TOKEN_COMO TOKEN_IDENTIFIER ';' {
+        int kind = chess_promotion_from_name($6);
+        if (kind < 0) {
+            yyerror("se esperaba reina, torre, alfil o caballo despues de 'como'");
+        }
+        $$ = create_move_node((int)$2, (int)$4, kind, @1.first_line);
+        free($6);
     }
     /* Recuperacion de errores: se salta hasta el proximo ';' */
     | error ';' {

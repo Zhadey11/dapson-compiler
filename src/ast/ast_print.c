@@ -109,11 +109,16 @@ static void node_detail(const ASTNode *node, char *out, size_t size) {
     break;
   case NODE_ARRAY:
     break;
-  case NODE_MOVE: { /* se muestra como  peon_b5 -> e4 */
+  case NODE_MOVE: { /* se muestra como  peon_b5 -> e4 [como reina] */
     char square[3];
     chess_square_name(node->data.move.square, square);
-    snprintf(out, size, "%s -> %s", chess_piece_name(node->data.move.piece),
-             square);
+    if (node->data.move.promotion >= 0) {
+      snprintf(out, size, "%s -> %s como %s", chess_piece_name(node->data.move.piece),
+               square, chess_kind_name(node->data.move.promotion));
+    } else {
+      snprintf(out, size, "%s -> %s", chess_piece_name(node->data.move.piece),
+               square);
+    }
     break;
   }
   case NODE_BINARY:

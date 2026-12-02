@@ -25,6 +25,12 @@ int blender_connect(const char *host_port);
 /* Anota una jugada (casillas de 0 a 63, captured = pieza capturada o -1) */
 void blender_record_move(int piece, int from, int to, int captured);
 
+/* Un peon llego a la ultima fila y corono: se cambia por la pieza "kind" (KIND_*) */
+void blender_record_promotion(int piece, int square, int kind);
+
+/* Marca en rojo la casilla del rey en jaque (square de 0 a 63), o la quita con -1 */
+void blender_record_check(int square);
+
 /* Escribe el final del script y cierra el archivo */
 void blender_close(void);
 

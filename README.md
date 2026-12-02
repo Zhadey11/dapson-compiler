@@ -23,6 +23,7 @@ Esto crea el ejecutable `dapson` en la raíz del proyecto. Para borrar lo compil
 ./dapson -d archivo.dap    # además muestra el AST y la tabla de símbolos
 ./dapson --blender salida.py archivo.dap   # además genera el script de Blender con la partida
 ./dapson --vivo 10.0.2.2:5005 archivo.dap  # envia cada jugada a Blender en vivo
+./dapson --reiniciar 10.0.2.2:5005   # deja el tablero de Blender en su posicion inicial
 ./dapson --jugar           # dos personas juegan escribiendo las jugadas
 ```
 
@@ -59,6 +60,7 @@ Esto crea el ejecutable `dapson` en la raíz del proyecto. Para borrar lo compil
 | Quitar el último | `lista.quitar()` (devuelve el elemento) |
 | Cantidad | `lista.largo()` |
 | Mover una pieza | `mover peon_b5 hacia e4;` |
+| Coronar un peón | `mover peon_b5 hacia e8 como reina;` |
 
 ## Ajedrez
 
@@ -73,11 +75,13 @@ Las piezas blancas terminan en `_b` y las negras en `_n`. Las blancas siempre em
 | Reinas | `reina_b`, `reina_n` |
 | Reyes | `rey_b`, `rey_n` |
 
-Las casillas van de `a1` a `h8`. Los nombres de las piezas, las casillas y las palabras `mover` y `hacia` no se pueden usar como nombres de variable.
+Las casillas van de `a1` a `h8`. Los nombres de las piezas, las casillas y las palabras `mover`, `hacia` y `como` no se pueden usar como nombres de variable.
 
-Cada `mover` se valida al ejecutar: que la pieza siga viva, que sea su turno, que el movimiento sea el de esa pieza, que no haya piezas en el camino y que no caiga sobre una pieza propia. Una jugada ilegal detiene el programa con un error.
+Cada `mover` se valida al ejecutar con las reglas del ajedrez: que la pieza siga viva, que sea su turno, que el movimiento sea el de esa pieza, que no haya piezas en el camino, que no caiga sobre una pieza propia y que el propio rey no quede en jaque. Una jugada ilegal detiene el programa con un error.
 
-Todavía no incluye: jaque, enroque, peón al paso ni coronación.
+Incluye el enroque (se mueve el rey 2 casillas), la captura al paso y la coronación del peón: `como reina`, `como torre`, `como alfil` o `como caballo` (si no se escribe, corona a reina). Una pieza conserva su nombre aunque corone: después de coronar, `peon_b5` se mueve como la pieza nueva.
+
+La partida termina sola con jaque mate o con tablas (ahogado, material insuficiente, la misma posición 3 veces o 50 jugadas sin captura ni movimiento de peón). Cuando termina ya no se puede mover.
 
 ## Ejemplos de ajedrez
 
@@ -96,7 +100,7 @@ Dapson puede convertir una partida en una animación de Blender:
 2. Ir a la pestaña **Scripting**, abrir el `.py` generado y darle **Run Script**.
 3. Darle play a la línea de tiempo.
 
-El script borra la animación anterior de las piezas y anima la partida: cada pieza se levanta y se mueve (el caballo salta más alto), y las piezas capturadas salen al cajón de su color. Los nombres de las piezas del script (`Peon_B_e2`, `Caballo_N_g8`, ...) son los mismos de la escena.
+El script borra la animación anterior de las piezas y anima la partida: cada pieza se levanta y se mueve (el caballo salta más alto), y las piezas capturadas salen al cajón de su color, el peón que corona se guarda y aparece la pieza nueva, y la casilla del rey en jaque se marca en rojo. Los nombres de las piezas del script (`Peon_B_e2`, `Caballo_N_g8`, ...) son los mismos de la escena.
 
 ## Blender en vivo
 
@@ -118,7 +122,7 @@ Para ver la partida moverse en Blender mientras Dapson valida cada jugada:
 ./dapson --jugar
 ```
 
-Las blancas y las negras escriben sus jugadas por turnos, por ejemplo `peon_b5 e4`. Cada jugada se valida con las reglas del ajedrez de Dapson. Comandos: `tablero`, `ayuda`, `salir`. Al salir se guarda `partida.py` (o el archivo de `--blender`) para animarla en Blender.
+Las blancas y las negras escriben sus jugadas por turnos, por ejemplo `peon_b5 e4`. Para coronar se agrega la pieza (`peon_b5 e8 reina`) y para enrocar se mueve el rey 2 casillas (`rey_b g1`). Cada jugada se valida con las reglas del ajedrez de Dapson y la partida termina con jaque mate o tablas. Comandos: `tablero`, `ayuda`, `salir`. Al salir se guarda `partida.py` (o el archivo de `--blender`) para animarla en Blender.
 
 ## Carpetas
 

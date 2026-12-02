@@ -30,6 +30,7 @@
 "sino"                        { return TOKEN_SINO; }
 "mover"                       { return TOKEN_MOVER; }
 "hacia"                       { return TOKEN_HACIA; }
+"como"                        { return TOKEN_COMO; }
 
 "=="                          { return TOKEN_EQ; }
 "!="                          { return TOKEN_NE; }

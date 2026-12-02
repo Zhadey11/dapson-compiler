@@ -20,6 +20,7 @@ static void print_usage(const char *program) {
   fprintf(stderr, "  -d   modo detalle: muestra el AST, la tabla del AST y la tabla de simbolos\n");
   fprintf(stderr, "  --blender salida.py   genera el script de Blender con la partida\n");
   fprintf(stderr, "  --vivo direccion:puerto   envia cada jugada a Blender en vivo (receptor.py)\n");
+  fprintf(stderr, "  --reiniciar direccion:puerto   deja el tablero de Blender en su posicion inicial\n");
   fprintf(stderr, "  --jugar   modo de dos jugadores (se escriben las jugadas; guarda partida.py)\n");
 }
 
@@ -28,6 +29,7 @@ int main(int argc, char **argv) {
   const char *path = NULL;
   const char *blender_path = NULL; /* archivo .py para Blender */
   const char *live_address = NULL; /* --vivo 10.0.2.2:5005 */
+  const char *reset_address = NULL; /* --reiniciar 10.0.2.2:5005 */
   int play_mode = 0;               /* --jugar, dos jugadores */
 
   for (int i = 1; i < argc; i++) {
@@ -35,6 +37,8 @@ int main(int argc, char **argv) {
       debug = 1;
     } else if (strcmp(argv[i], "--jugar") == 0) {
       play_mode = 1;
+    } else if (strcmp(argv[i], "--reiniciar") == 0 && i + 1 < argc) {
+      reset_address = argv[++i];
     } else if (strcmp(argv[i], "--vivo") == 0 && i + 1 < argc) {
       live_address = argv[++i];
     } else if (strcmp(argv[i], "--blender") == 0 && i + 1 < argc) {
@@ -45,6 +49,16 @@ int main(int argc, char **argv) {
     } else {
       path = argv[i];
     }
+  }
+
+  /* reinicia el tablero de Blender y termina */
+  if (reset_address != NULL) {
+    if (!blender_connect(reset_address)) {
+      return EXIT_FAILURE;
+    }
+    blender_close();
+    printf("Tablero de Blender reiniciado\n");
+    return EXIT_SUCCESS;
   }
 
   /* modo de dos jugadores, no necesita archivo .dap */
@@ -155,7 +169,7 @@ int main(int argc, char **argv) {
     }
   }
 
-  blender_close();          /* termina el script de Blender */
+  blender_close(); /* termina el script de Blender */
   runtime_release_arrays(); /* libera todos los arreglos al final */
   free_ast(ast_root);
   symbol_table_destroy(&table);

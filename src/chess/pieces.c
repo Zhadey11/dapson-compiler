@@ -55,3 +55,17 @@ void chess_square_name(int square, char out[3]) {
   out[1] = (char)('1' + square / 8);
   out[2] = '\0';
 }
+
+static const char *kind_names[] = {"peon", "torre", "caballo", "alfil", "reina", "rey"};
+
+const char *chess_kind_name(int kind) { return kind_names[kind]; }
+
+/* Para "como reina": solo se puede coronar a reina, torre, alfil o caballo */
+int chess_promotion_from_name(const char *name) {
+  for (int kind = KIND_TORRE; kind <= KIND_REINA; kind++) {
+    if (strcmp(kind_names[kind], name) == 0) {
+      return kind;
+    }
+  }
+  return -1;
+}
