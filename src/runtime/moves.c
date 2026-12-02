@@ -1,3 +1,4 @@
+#include "blender.h"
 #include "chess.h"
 #include "runtime_internal.h"
 
@@ -26,6 +27,7 @@ int runtime_execute_move(const ASTNode *node) {
 
   char from_name[3];
   char to_name[3];
+  blender_record_move(piece, from, to, captured); /* anota la jugada para Blender */
   chess_square_name(from, from_name);
   chess_square_name(to, to_name);
   if (captured >= 0) {

@@ -41,7 +41,7 @@ int runtime_execute_list(const ASTNode *list, Frame *frame);
 int runtime_call_function(const ASTNode *node, Frame *frame, Value *out);
 
 /* moves.c */
-int runtime_execute_move(const ASTNode *node); /* NUEVO */
+int runtime_execute_move(const ASTNode *node);
 
 /* arrays.c */
 int runtime_evaluate_array(const ASTNode *node, Frame *frame, Value *out);

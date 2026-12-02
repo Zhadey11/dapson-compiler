@@ -1,0 +1,12 @@
+// Ejemplo 4: defensa siciliana
+// Muestra: peon de dos casillas, captura central y caballo que salta.
+
+mover peon_b5 hacia e4;      // 1. e4
+mover peon_n3 hacia c5;      //    c5
+mover caballo_b2 hacia f3;   // 2. Cf3
+mover peon_n4 hacia d6;      //    d6
+mover peon_b4 hacia d4;      // 3. d4
+mover peon_n3 hacia d4;      //    cxd4 (captura)
+mover caballo_b2 hacia d4;   // 4. Cxd4 (captura)
+mover caballo_n2 hacia f6;   //    Cf6
+imprimir "fin del ejemplo 4";

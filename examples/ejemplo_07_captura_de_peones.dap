@@ -1,0 +1,10 @@
+// Ejemplo 7: captura de peones y de reina
+// Muestra: peon que captura en diagonal y reina que captura en linea recta.
+
+mover peon_b5 hacia e4;      // 1. e4
+mover peon_n4 hacia d5;      //    d5
+mover peon_b5 hacia d5;      // 2. exd5 (captura)
+mover reina_n hacia d5;      //    Dxd5 (captura)
+mover caballo_b1 hacia c3;   // 3. Cc3
+mover reina_n hacia a5;      //    Da5
+imprimir "fin del ejemplo 7";

@@ -1,0 +1,13 @@
+// Ejemplo 10: defensa francesa
+// Muestra: avance de peones y captura de un caballo con un alfil.
+
+mover peon_b5 hacia e4;      // 1. e4
+mover peon_n5 hacia e6;      //    e6
+mover peon_b4 hacia d4;      // 2. d4
+mover peon_n4 hacia d5;      //    d5
+mover caballo_b1 hacia c3;   // 3. Cc3
+mover alfil_n2 hacia b4;     //    Ab4
+mover alfil_b1 hacia d2;     // 4. Ad2
+mover alfil_n2 hacia c3;     //    Axc3 (captura un caballo)
+mover alfil_b1 hacia c3;     // 5. Axc3 (captura el alfil)
+imprimir "fin del ejemplo 10";

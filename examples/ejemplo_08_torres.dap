@@ -1,0 +1,10 @@
+// Ejemplo 8: movimiento de las torres
+// Muestra: la torre sale por una columna abierta y se mueve en linea recta.
+
+mover peon_b1 hacia a4;      // 1. a4
+mover peon_n1 hacia a5;      //    a5
+mover torre_b1 hacia a3;     // 2. Ta3
+mover torre_n1 hacia a6;     //    Ta6
+mover torre_b1 hacia d3;     // 3. Td3
+mover torre_n1 hacia d6;     //    Td6
+imprimir "fin del ejemplo 8";

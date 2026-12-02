@@ -1,4 +1,5 @@
-// Una partida de ajedrez en Dapson: el mate del pastor
+// Ejemplo 1: el mate del pastor (4 jugadas, una captura)
+// Muestra: peones, alfil, caballos, reina y una captura.
 // Las blancas son _b y las negras son _n. Las blancas siempre empiezan.
 
 mover peon_b5 hacia e4;      // 1. e4
@@ -8,4 +9,4 @@ mover caballo_n1 hacia c6;   //    Cc6
 mover reina_b hacia h5;      // 3. Dh5
 mover caballo_n2 hacia f6;   //    Cf6
 mover reina_b hacia f7;      // 4. Dxf7 (captura un peon)
-imprimir "fin de la partida";
+imprimir "fin del ejemplo 1";

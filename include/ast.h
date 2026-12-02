@@ -55,7 +55,7 @@ typedef enum {
   NODE_ARRAY,     /* [10, 20, 30]                */
   NODE_INDEX,     /* lista[i]                    */
   NODE_ARRAY_CALL, /* lista.agregar(x)  lista.quitar()  lista.largo() */
-  NODE_MOVE        /* mover peon_b5 hacia e4;     (NUEVO) */
+  NODE_MOVE        /* mover peon_b5 hacia e4; */
 } NodeType;
 
 /* Los metodos de un arreglo */
@@ -130,7 +130,7 @@ typedef struct ASTNode {
     struct {
       int piece;  /* 0..31, ver chess.h */
       int square; /* 0..63, ver chess.h */
-    } move;       /* NUEVO */
+    } move;
   } data;
 
   struct ASTNode *next; /* lista enlazada de sentencias */
@@ -163,7 +163,7 @@ ASTNode *create_index_node(const char *name, ASTNode *index, int line);
 ASTNode *create_array_call_node(const char *name, const char *method_name,
                                 ASTNode *args, int line);
 
-ASTNode *create_move_node(int piece, int square, int line); /* NUEVO */
+ASTNode *create_move_node(int piece, int square, int line);
 
 int ast_list_length(const ASTNode *list); /* cuenta nodos enlazados con next */
 

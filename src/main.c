@@ -1,5 +1,7 @@
 #include "ast.h"
+#include "blender.h"
 #include "lexer.h"
+#include "play.h"
 #include "runtime.h"
 #include "semantic.h"
 #include "symbol_table.h"
@@ -14,23 +16,56 @@ extern ASTNode *ast_root; /* raiz del AST (parser.y)    */
 extern int syntax_errors;
 
 static void print_usage(const char *program) {
-  fprintf(stderr, "Uso: %s [-d] archivo.dap\n", program);
+  fprintf(stderr, "Uso: %s [-d] [--blender salida.py] archivo.dap\n", program);
   fprintf(stderr, "  -d   modo detalle: muestra el AST, la tabla del AST y la tabla de simbolos\n");
+  fprintf(stderr, "  --blender salida.py   genera el script de Blender con la partida\n");
+  fprintf(stderr, "  --vivo direccion:puerto   envia cada jugada a Blender en vivo (receptor.py)\n");
+  fprintf(stderr, "  --jugar   modo de dos jugadores (se escriben las jugadas; guarda partida.py)\n");
 }
 
 int main(int argc, char **argv) {
   int debug = 0;
   const char *path = NULL;
+  const char *blender_path = NULL; /* archivo .py para Blender */
+  const char *live_address = NULL; /* --vivo 10.0.2.2:5005 */
+  int play_mode = 0;               /* --jugar, dos jugadores */
 
   for (int i = 1; i < argc; i++) {
     if (strcmp(argv[i], "-d") == 0) {
       debug = 1;
+    } else if (strcmp(argv[i], "--jugar") == 0) {
+      play_mode = 1;
+    } else if (strcmp(argv[i], "--vivo") == 0 && i + 1 < argc) {
+      live_address = argv[++i];
+    } else if (strcmp(argv[i], "--blender") == 0 && i + 1 < argc) {
+      blender_path = argv[++i];
     } else if (argv[i][0] == '-' || path != NULL) {
       print_usage(argv[0]);
       return EXIT_FAILURE;
     } else {
       path = argv[i];
     }
+  }
+
+  /* modo de dos jugadores, no necesita archivo .dap */
+  if (play_mode) {
+    if (blender_path == NULL && live_address == NULL) {
+      blender_path = "partida.py";
+    }
+    if (blender_path != NULL && !blender_open(blender_path)) {
+      perror("No se pudo crear el script de Blender");
+      return EXIT_FAILURE;
+    }
+    if (live_address != NULL && !blender_connect(live_address)) {
+      blender_close();
+      return EXIT_FAILURE;
+    }
+    int ok = play_interactive();
+    blender_close();
+    if (blender_path != NULL) {
+      printf("Partida guardada en %s\n", blender_path);
+    }
+    return ok ? EXIT_SUCCESS : EXIT_FAILURE;
   }
 
   if (path == NULL) {
@@ -87,6 +122,22 @@ int main(int argc, char **argv) {
     return EXIT_FAILURE;
   }
 
+  /* si se pidio --blender, se abre el script de salida */
+  if (blender_path != NULL && !blender_open(blender_path)) {
+    perror("No se pudo crear el script de Blender");
+    free_ast(ast_root);
+    symbol_table_destroy(&table);
+    return EXIT_FAILURE;
+  }
+
+  /* si se pidio --vivo, se conecta con el receptor de Blender */
+  if (live_address != NULL && !blender_connect(live_address)) {
+    blender_close();
+    free_ast(ast_root);
+    symbol_table_destroy(&table);
+    return EXIT_FAILURE;
+  }
+
   /* Fase 4: ejecucion del programa */
   if (debug) {
     printf("=== Ejecucion ===\n");
@@ -104,7 +155,8 @@ int main(int argc, char **argv) {
     }
   }
 
-  runtime_release_arrays(); /* NUEVO: libera todos los arreglos al final */
+  blender_close();          /* termina el script de Blender */
+  runtime_release_arrays(); /* libera todos los arreglos al final */
   free_ast(ast_root);
   symbol_table_destroy(&table);
   return status;

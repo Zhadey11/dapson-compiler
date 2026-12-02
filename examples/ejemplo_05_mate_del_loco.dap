@@ -1,0 +1,8 @@
+// Ejemplo 5: el mate del loco (la partida mas corta posible)
+// Muestra: una partida de solo 2 jugadas de las blancas y 2 de las negras.
+
+mover peon_b6 hacia f3;      // 1. f3
+mover peon_n5 hacia e5;      //    e5
+mover peon_b7 hacia g4;      // 2. g4
+mover reina_n hacia h4;      //    Dh4 (jaque mate)
+imprimir "fin del ejemplo 5: mate del loco";

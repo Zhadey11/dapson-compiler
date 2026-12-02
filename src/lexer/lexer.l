@@ -3,7 +3,7 @@
 #include "parser.tab.h"
 #include "string_utils.h"
 #include "lexer.h"
-#include "chess.h"          /* NUEVO */
+#include "chess.h"
 #include <string.h>
 #include <stdlib.h>
 
@@ -28,8 +28,8 @@
 "nada"                        { return TOKEN_NADA; }
 "si"                          { return TOKEN_SI; }
 "sino"                        { return TOKEN_SINO; }
-"mover"                       { return TOKEN_MOVER; }   /* NUEVO */
-"hacia"                       { return TOKEN_HACIA; }   /* NUEVO */
+"mover"                       { return TOKEN_MOVER; }
+"hacia"                       { return TOKEN_HACIA; }
 
 "=="                          { return TOKEN_EQ; }
 "!="                          { return TOKEN_NE; }

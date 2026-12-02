@@ -1,0 +1,12 @@
+// Ejemplo 3: gambito de dama
+// Muestra: captura de peon con peon y salida de caballos.
+
+mover peon_b4 hacia d4;      // 1. d4
+mover peon_n4 hacia d5;      //    d5
+mover peon_b3 hacia c4;      // 2. c4
+mover peon_n5 hacia e6;      //    e6
+mover caballo_b1 hacia c3;   // 3. Cc3
+mover caballo_n2 hacia f6;   //    Cf6
+mover peon_b3 hacia d5;      // 4. cxd5 (captura)
+mover peon_n5 hacia d5;      //    exd5 (captura)
+imprimir "fin del ejemplo 3";

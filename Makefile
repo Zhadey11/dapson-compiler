@@ -14,6 +14,7 @@ TARGET    := dapson
 # Todos los .c de src/ y de sus carpetas (ast, chess, lexer, parser, semantic, runtime)
 SOURCES   := $(wildcard $(SRC_DIR)/*.c \
                         $(SRC_DIR)/ast/*.c \
+                        $(SRC_DIR)/blender/*.c \
                         $(SRC_DIR)/chess/*.c \
                         $(SRC_DIR)/lexer/*.c \
                         $(SRC_DIR)/parser/*.c \
@@ -32,7 +33,7 @@ LEX_C     := $(BUILD_DIR)/lex.yy.c
 
 OBJS      += $(BUILD_DIR)/parser.tab.o $(BUILD_DIR)/lex.yy.o
 
-.PHONY: all clean run debug errores funciones errores-funciones condicionales errores-si arreglos errores-arreglos ajedrez errores-ajedrez
+.PHONY: all clean debug ajedrez errores-ajedrez ejemplos blender jugar
 
 all: $(TARGET)
 
@@ -61,49 +62,35 @@ $(BUILD_DIR)/lex.yy.o: $(LEX_C) $(HEADERS) | $(BUILD_DIR)
 $(BUILD_DIR):
 	mkdir -p $(BUILD_DIR)
 
-# make run     -> ejecuta el programa de ejemplo
-run: $(TARGET)
-	./$(TARGET) $(EX_DIR)/programa.dap
-
-# make debug   -> igual, mostrando AST, tabla del AST y tabla de simbolos
+# make debug   -> corre el ejemplo 1 mostrando AST, tabla del AST y tabla de simbolos
 debug: $(TARGET)
-	./$(TARGET) -d $(EX_DIR)/programa.dap
+	./$(TARGET) -d $(EX_DIR)/ejemplo_01_mate_pastor.dap
 
-# make errores -> programa con errores semanticos a proposito
-errores: $(TARGET)
-	./$(TARGET) $(EX_DIR)/errores.dap
-
-# make funciones -> programa de ejemplo con funciones
-funciones: $(TARGET)
-	./$(TARGET) $(EX_DIR)/funciones.dap
-
-# make errores-funciones -> errores semanticos de funciones a proposito
-errores-funciones: $(TARGET)
-	./$(TARGET) $(EX_DIR)/errores_funciones.dap
-
-# make condicionales -> programa de ejemplo con si / sino
-condicionales: $(TARGET)
-	./$(TARGET) $(EX_DIR)/condicionales.dap
-
-# make errores-si -> errores semanticos de condicionales a proposito
-errores-si: $(TARGET)
-	./$(TARGET) $(EX_DIR)/errores_si.dap
-
-# make arreglos -> programa de ejemplo con arreglos
-arreglos: $(TARGET)
-	./$(TARGET) $(EX_DIR)/arreglos.dap
-
-# make errores-arreglos -> errores semanticos de arreglos a proposito
-errores-arreglos: $(TARGET)
-	./$(TARGET) $(EX_DIR)/errores_arreglos.dap
-
-# make ajedrez -> una partida de ejemplo (NUEVO)
+# make ajedrez -> una partida de ejemplo
 ajedrez: $(TARGET)
-	./$(TARGET) $(EX_DIR)/partida.dap
+	./$(TARGET) $(EX_DIR)/ejemplo_01_mate_pastor.dap
 
-# make errores-ajedrez -> una jugada ilegal a proposito (NUEVO)
+# make errores-ajedrez -> una jugada ilegal a proposito
 errores-ajedrez: $(TARGET)
 	./$(TARGET) $(EX_DIR)/errores_ajedrez.dap
 
+# make ejemplos -> corre los 10 ejemplos de ajedrez
+ejemplos: $(TARGET)
+	@for f in $(EX_DIR)/ejemplo_*.dap; do echo "=== $$f"; ./$(TARGET) $$f || exit 1; done
+
+# make blender -> genera el script de Blender de cada ejemplo en salida/
+blender: $(TARGET)
+	@mkdir -p salida
+	@for f in $(EX_DIR)/ejemplo_*.dap; do \
+	  n=$$(basename $$f .dap); \
+	  ./$(TARGET) --blender salida/$$n.py $$f > /dev/null || exit 1; \
+	  echo "salida/$$n.py"; \
+	done
+
+# make jugar -> dos personas juegan y se guarda salida/partida.py
+jugar: $(TARGET)
+	@mkdir -p salida
+	./$(TARGET) --jugar --blender salida/partida.py
+
 clean:
-	rm -rf $(BUILD_DIR) $(TARGET)
+	rm -rf $(BUILD_DIR) $(TARGET) salida

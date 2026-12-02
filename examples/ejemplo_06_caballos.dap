@@ -1,0 +1,12 @@
+// Ejemplo 6: movimiento de los caballos
+// Muestra: el caballo salta sobre otras piezas (en L).
+
+mover caballo_b1 hacia c3;   // Cc3
+mover caballo_n1 hacia c6;   // Cc6
+mover caballo_b1 hacia e4;   // Ce4
+mover caballo_n1 hacia e5;   // Ce5
+mover caballo_b2 hacia f3;   // Cf3
+mover caballo_n2 hacia f6;   // Cf6
+mover caballo_b2 hacia g5;   // Cg5
+mover caballo_n2 hacia g4;   // Cg4
+imprimir "fin del ejemplo 6";

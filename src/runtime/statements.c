@@ -75,7 +75,7 @@ int runtime_execute_list(const ASTNode *list, Frame *frame) {
       }
       break;
     }
-    case NODE_MOVE: /* NUEVO: mover peon_b5 hacia e4; */
+    case NODE_MOVE: /* mover peon_b5 hacia e4; */
       if (!runtime_execute_move(node)) {
         return 0;
       }

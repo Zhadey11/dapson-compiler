@@ -1,0 +1,14 @@
+// Ejemplo 2: apertura italiana
+// Muestra: desarrollo de caballos y alfiles, y una captura de peon en el centro.
+
+mover peon_b5 hacia e4;      // 1. e4
+mover peon_n5 hacia e5;      //    e5
+mover caballo_b2 hacia f3;   // 2. Cf3
+mover caballo_n1 hacia c6;   //    Cc6
+mover alfil_b2 hacia c4;     // 3. Ac4
+mover alfil_n2 hacia c5;     //    Ac5
+mover peon_b3 hacia c3;      // 4. c3
+mover caballo_n2 hacia f6;   //    Cf6
+mover peon_b4 hacia d4;      // 5. d4
+mover peon_n5 hacia d4;      //    exd4 (captura)
+imprimir "fin del ejemplo 2";

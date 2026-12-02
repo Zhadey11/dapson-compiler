@@ -1,0 +1,12 @@
+// Ejemplo 9: apertura espanola (Ruy Lopez)
+// Muestra: el alfil que ataca al caballo y la captura con el alfil.
+
+mover peon_b5 hacia e4;      // 1. e4
+mover peon_n5 hacia e5;      //    e5
+mover caballo_b2 hacia f3;   // 2. Cf3
+mover caballo_n1 hacia c6;   //    Cc6
+mover alfil_b2 hacia b5;     // 3. Ab5
+mover peon_n1 hacia a6;      //    a6
+mover alfil_b2 hacia c6;     // 4. Axc6 (captura)
+mover peon_n4 hacia c6;      //    dxc6 (captura)
+imprimir "fin del ejemplo 9";

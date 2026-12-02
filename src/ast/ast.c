@@ -185,7 +185,7 @@ ASTNode *create_array_call_node(const char *name, const char *method_name,
   return node;
 }
 
-/* NUEVO: mover peon_b5 hacia e4;  (la pieza y la casilla ya son numeros) */
+/* mover peon_b5 hacia e4;  (la pieza y la casilla ya son numeros) */
 ASTNode *create_move_node(int piece, int square, int line) {
   ASTNode *node = new_node(NODE_MOVE, line);
   node->data.move.piece = piece;
